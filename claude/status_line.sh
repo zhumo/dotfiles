@@ -2,7 +2,7 @@
 
 input=$(cat)
 
-model_name=$(echo "$input" | jq -r '.model.display_name')
+model_name=$(echo "$input" | jq -r '"\(.model.display_name)/\(.effort.level)"')
 dir=$(basename "$(pwd)")
 context_size=$(echo "$input" | jq -r '.context_window.context_window_size')
 current_tokens=$(echo "$input" | jq -r '.context_window.current_usage | .input_tokens + .cache_creation_input_tokens + .cache_read_input_tokens')
